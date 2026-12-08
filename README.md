@@ -1,12 +1,44 @@
 # gturtle 🐢
 
-Introduction to programming with **gturtle** in [TigerJython](https://webtigerjython.ethz.ch) — 11 lessons from basic shapes to a Flappy Bird game.
+Introduction to programming with **gturtle** in [TigerJython](https://webtigerjython.ethz.ch), in English and Khmer (ភាសាខ្មែរ).
 
-- English: `index.html`
-- ភាសាខ្មែរ (Khmer): `km/index.html`
+The lessons are Markdown files in `lessons/en/` and `lessons/km/`. On every push to `main`, GitHub runs `build.py` and publishes the website with GitHub Pages.
 
-Every example shows the code on the left and the result on the right. The site is plain HTML/CSS, so GitHub Pages can publish it directly from the `main` branch.
+## Add or change a lesson
 
-## Editing
+1. Create or edit a file in `lessons/en/`, for example `12-stars.md`. The number sets the order.
+2. Put the Khmer version with the **same file name** in `lessons/km/`. If it is missing, the English text is shown on the Khmer page.
+3. Put pictures in `images/`.
+4. Commit and push. The website updates after about a minute.
 
-Edit `index.html` (English) or `km/index.html` (Khmer) directly. Images are in `images/`, styles in `style.css`.
+### How to write a lesson
+
+````markdown
+# Lesson 12: Stars
+
+Normal text. Use `forward()` for commands and **bold** for important words.
+
+```python
+from gturtle import *
+makeTurtle()
+
+repeat 5:
+    forward(100)
+    right(144)
+```
+![Optional caption under the picture](images/star.png)
+````
+
+- A `python` code block followed by a picture → code on the left, picture on the right.
+- A `python` code block followed by an `output` block → code on the left, console result on the right.
+- A code block on its own → just the code.
+- A picture on its own → full-width picture, the text in `[ ]` becomes the caption.
+- `### Heading` for a smaller heading inside a lesson, and normal Markdown tables work too.
+
+## Preview on your computer
+
+```bash
+pip3 install markdown
+python3 build.py
+open _site/index.html
+```
