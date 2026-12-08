@@ -1,8 +1,16 @@
 """
 Build the gturtle website from the Markdown lessons.
 
-    lessons/en/*.md  ->  _site/index.html
-    lessons/km/*.md  ->  _site/km/index.html
+    lessons/en/*.md  ->  English page
+    lessons/km/*.md  ->  Khmer page
+
+English is the instructor's language: every lesson must exist in lessons/en/.
+The Khmer page uses the file with the same name from lessons/km/, or the English
+one if there is no translation yet.
+
+DEFAULT_LANG decides which page visitors see at the main address:
+    DEFAULT_LANG = "km"  ->  Khmer at  .../gturtle/      English at  .../gturtle/en/
+    DEFAULT_LANG = "en"  ->  English at .../gturtle/      Khmer at    .../gturtle/km/
 
 Run locally:   pip3 install markdown   then   python3 build.py
 Then open _site/index.html in your browser.
@@ -29,6 +37,9 @@ import markdown
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
+
+# Language shown when someone opens the website (main address)
+DEFAULT_LANG = "km"
 
 LANGS = {
     "en": dict(
@@ -133,15 +144,32 @@ def read_lessons(lang):
         yield slug, first.lstrip("#").strip(), rest
 
 
+def page_folder(lang):
+    """Where a language lives: "" for the default language, otherwise "en/" or "km/"."""
+    return "" if lang == DEFAULT_LANG else f"{lang}/"
+
+
+def page_root(lang):
+    """Path from a language's page back to the main folder (for images, CSS, ...)."""
+    return "" if lang == DEFAULT_LANG else "../"
+
+
+def link_to(target, current):
+    """Link from the page in `current` language to the page in `target` language."""
+    if target == current:
+        return "./"
+    return (page_root(current) + page_folder(target)) or "./"
+
+
 def build_page(lang):
     ui = LANGS[lang]
-    prefix = "" if lang == "en" else "../"
+    prefix = page_root(lang)
     nav, sections = [], []
     for slug, title, text in read_lessons(lang):
         nav.append(f'<li><a href="#{slug}">{html.escape(title)}</a></li>')
         sections.append(f'<section id="{slug}"><h2>{html.escape(title)}</h2>'
                         f'{lesson_to_html(text, ui, prefix)}</section>')
-    en_href, km_href = ("./", "km/") if lang == "en" else ("../", "./")
+    en_href, km_href = link_to("en", lang), link_to("km", lang)
     on = lambda l: "on" if l == lang else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -176,9 +204,10 @@ def build_page(lang):
 
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
-    (OUT / "km").mkdir(parents=True)
-    (OUT / "index.html").write_text(build_page("en"), encoding="utf-8")
-    (OUT / "km" / "index.html").write_text(build_page("km"), encoding="utf-8")
+    for lang in LANGS:
+        folder = OUT / page_folder(lang)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(build_page(lang), encoding="utf-8")
     for folder in ("images", "fonts"):
         shutil.copytree(ROOT / folder, OUT / folder)
     for file in ("style.css", "script.js"):
