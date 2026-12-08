@@ -32,6 +32,8 @@ repeat 5:
 - A `python` code block followed by a picture → code on the left, picture on the right.
 - A `python` code block followed by an `output` block → code on the left, console result on the right.
 - A code block on its own → just the code.
+- A `solution` code block (instead of `python`) → the code is hidden behind a **Show solution** button. Use it for exercises.
+- The picture can also be a video: `![](images/name.mp4)`. It plays by itself in a loop. Use `.mp4` so it works in every browser, and write spaces in file names as `%20`, e.g. `images/Turning%20Flower.mp4`.
 - A picture on its own → full-width picture, the text in `[ ]` becomes the caption.
 - `### Heading` for a smaller heading inside a lesson, and normal Markdown tables work too.
 

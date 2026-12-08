@@ -20,6 +20,9 @@ Rules inside a lesson file
   # Title                        first line = lesson title (also used in the menu)
   ```python ... ```              a code box
   code box + ![caption](img)     code on the left, picture on the right (caption optional)
+                                 the picture can also be a video: images/name.mp4
+  ```solution ... ```            like a python code box, but hidden until the student
+                                 clicks "Show solution" (use it for exercises)
   code box + ```output ... ```   code on the left, console result on the right
   ![caption](img) on its own     full-width picture with caption
   | table |                      a table (like the calculations in lesson 5)
@@ -46,12 +49,14 @@ LANGS = {
         title="Introduction to Programming with gturtle",
         sub="Learn to code by drawing with a turtle in TigerJython.",
         lessons="Lessons", copy="Copy", copied="Copied!", result="Result",
+        solution="Show solution",
         open="Open WebTigerJython", top="Back to top",
     ),
     "km": dict(
         title="ការណែនាំអំពីការសរសេរកម្មវិធីជាមួយ gturtle",
         sub="រៀនសរសេរកូដ ដោយគូររូបជាមួយអណ្តើក នៅក្នុង TigerJython។",
         lessons="មេរៀន", copy="ចម្លង", copied="បានចម្លង!", result="លទ្ធផល",
+        solution="បង្ហាញចម្លើយ",
         open="បើក WebTigerJython", top="ត្រឡប់ទៅខាងលើ",
     ),
 }
@@ -86,11 +91,22 @@ def code_box(code, ui):
 
 # ------------------------------------------- "code left, result right" examples
 EXAMPLE = re.compile(
-    r'^```python[ \t]*\n(?P<code>.*?)\n```[ \t]*\n'          # a python code block ...
+    r'^```(?P<kind>python|solution)[ \t]*\n(?P<code>.*?)\n```[ \t]*\n'  # a code block ...
     r'(?:[ \t]*\n)?'                                          # (optional blank line)
     r'(?:!\[(?P<cap>[^\]]*)\]\((?P<img>[^)\s]+)\)[ \t]*$'     # ... followed by a picture
     r'|```output[ \t]*\n(?P<out>.*?)\n```[ \t]*$)?',          # ... or by an output block
     re.S | re.M)
+
+
+VIDEO = (".mp4", ".webm", ".mov")
+
+
+def media(src, alt):
+    """A picture, or a video that plays by itself in a loop (like a moving picture)."""
+    if src.lower().endswith(VIDEO):
+        return (f'<video src="{src}" autoplay loop muted playsinline preload="metadata" '
+                f'aria-label="{html.escape(alt)}"></video>')
+    return f'<img src="{src}" alt="{html.escape(alt)}" loading="lazy">'
 
 
 def lesson_to_html(text, ui, prefix):
@@ -101,13 +117,15 @@ def lesson_to_html(text, ui, prefix):
         if m["img"]:
             cap = f'<figcaption>{html.escape(m["cap"])}</figcaption>' if m["cap"] else ""
             right = (f'<figure class="result"><div class="label">{ui["result"]}</div>'
-                     f'<img src="{prefix}{m["img"]}" alt="{html.escape(m["cap"] or ui["result"])}" '
-                     f'loading="lazy">{cap}</figure>')
+                     f'{media(prefix + m["img"], m["cap"] or ui["result"])}{cap}</figure>')
         elif m["out"] is not None:
             right = (f'<figure class="result text"><div class="label">{ui["result"]}</div>'
                      f'<div class="console">{html.escape(m["out"])}</div></figure>')
         cls = "example" if right else "example single"
-        stash.append(f'<div class="{cls}">{code_box(m["code"], ui)}{right}</div>')
+        left = code_box(m["code"], ui)
+        if m["kind"] == "solution":
+            left = (f'<details class="solution"><summary>{ui["solution"]}</summary>{left}</details>')
+        stash.append(f'<div class="{cls}">{left}{right}</div>')
         return f"\n\nSTASH{len(stash) - 1}END\n\n"
 
     text = EXAMPLE.sub(make_example, text)
@@ -119,7 +137,7 @@ def lesson_to_html(text, ui, prefix):
     # a picture on its own -> full-width figure with caption
     body = re.sub(
         r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>',
-        lambda m: (f'<figure class="wide"><img src="{prefix}{m[2]}" alt="{m[1]}" loading="lazy">'
+        lambda m: (f'<figure class="wide">{media(prefix + m[2], html.unescape(m[1]))}'
                    f'<figcaption>{m[1]}</figcaption></figure>'),
         body)
 
