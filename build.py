@@ -184,7 +184,7 @@ def build_page(lang):
 </head>
 <body class="lang-{lang}">
 <header class="top">
-  <div class="brand"><span class="logo">🐢</span> gturtle</div>
+  <div class="brand"><span class="logo">⚽</span> Computer Class - Salt Academy Cambodia</div>
   <nav class="langs"><a class="{on('en')}" href="{en_href}" data-lang="en">English</a><a class="{on('km')}" href="{km_href}" data-lang="km">ភាសាខ្មែរ</a></nav>
 </header>
 <div class="layout">
