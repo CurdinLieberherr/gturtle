@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ការណែនាំអំពីការសរសេរកម្មវិធីជាមួយ gturtle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="lang-km">
+<header class="top">
+  <div class="brand"><span class="logo">🐢</span> gturtle</div>
+  <nav class="langs"><a class="" href="../" data-lang="en">English</a><a class="on" href="./" data-lang="km">ភាសាខ្មែរ</a></nav>
+</header>
+<div class="layout">
+<aside class="side"><div class="side-inner"><div class="side-title">មេរៀន</div><ol><li><a href="#intro">សេចក្តីផ្តើម</a></li>
+<li><a href="#lesson-1">មេរៀនទី ១៖ រាងធរណីមាត្រមូលដ្ឋាន</a></li>
+<li><a href="#lesson-2">មេរៀនទី ២៖ ពាក្យបញ្ជាធ្វើម្តងទៀត (repeat)</a></li>
+<li><a href="#lesson-3">មេរៀនទី ៣៖ កូអរដោនេ</a></li>
+<li><a href="#lesson-4">មេរៀនទី ៤៖ ពណ៌</a></li>
+<li><a href="#lesson-5">មេរៀនទី ៥៖ ការគណនា</a></li>
+<li><a href="#lesson-6">មេរៀនទី ៦៖ អថេរ</a></li>
+<li><a href="#lesson-7">មេរៀនទី ៧៖ លក្ខខណ្ឌ if / else</a></li>
+<li><a href="#lesson-8">មេរៀនទី ៨៖ អនុគមន៍ (function)</a></li>
+<li><a href="#lesson-9">មេរៀនទី ៩៖ គំនូរមានចលនា (Animation)</a></li>
+<li><a href="#lesson-10">មេរៀនទី ១០៖ ពាក្យបញ្ជាក្តារចុច</a></li>
+<li><a href="#lesson-11">មេរៀនទី ១១៖ ហ្គេម Flappy Bird</a></li></ol>
+<a class="tj" href="https://webtigerjython.ethz.ch" target="_blank" rel="noopener">បើក WebTigerJython ↗</a></div></aside>
+<main>
+<div class="hero"><h1>ការណែនាំអំពីការសរសេរកម្មវិធីជាមួយ gturtle</h1><p>រៀនសរសេរកូដ ដោយគូររូបជាមួយអណ្តើក នៅក្នុង TigerJython។</p></div>
+<section id="intro"><h2>សេចក្តីផ្តើម</h2><p>កម្មវិធីនេះអាចប្រើបាន តាមកម្មវិធីរុករកអ៊ីនធឺណិត (browser) នៅ <a href="https://webtigerjython.ethz.ch">webtigerjython.ethz.ch</a> ឬដំឡើងនៅលើកុំព្យូទ័រយួរដៃ ជាកម្មវិធី <b>TigerJython</b>។</p><p>ត្រូវសរសេរពាក្យបញ្ជាចាប់ផ្តើមទាំងនេះជានិច្ច៖</p><div class="example single"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()</code></pre></div></div></section><section id="lesson-1"><h2>មេរៀនទី ១៖ រាងធរណីមាត្រមូលដ្ឋាន</h2><p>ដោយប្រើ <code>forward()</code>, <code>right()</code> និង <code>left()</code> អ្នកអាចគូររាងផ្សេងៗបាន។ ពាក្យបញ្ជា <code>forward()</code> គូរបន្ទាត់ទៅតាមលេខដែលអ្នកដាក់៖ <code>forward(100)</code> គូរបន្ទាត់វែង 100 ភីកសែល ចំណែក <code>forward(10)</code> គូរបន្ទាត់ខ្លីជាង គឺវែងតែ 10 ភីកសែលប៉ុណ្ណោះ។ ពាក្យបញ្ជា <code>right()</code> អនុញ្ញាតឱ្យអ្នកបង្វិលទិសដៅរបស់អណ្តើកជាដឺក្រេ។ <code>right(90)</code> បង្វិលអណ្តើក 90 ដឺក្រេ ហើយ <code>right(180)</code> បង្វិលវា 180 ដឺក្រេ។</p><h3>ឧទាហរណ៍</h3><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image1.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+right(<span class="n">30</span>)
+forward(<span class="n">100</span>)
+right(<span class="n">120</span>)
+forward(<span class="n">100</span>)
+right(<span class="n">120</span>)
+forward(<span class="n">100</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image2.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+left(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+left(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+left(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">50</span>)
+left(<span class="n">90</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image3.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>ធរណីមាត្រនៃត្រីកោណ អាចពន្យល់បានដោយក្រាហ្វខាងក្រោម។</p><figure class="wide"><img src="../images/image4.png" alt="អណ្តើកចាប់ផ្តើមដោយបែរមុខឡើងលើ។ right(30) បង្កើតមុំ 60° នៅចំណុចចាប់ផ្តើម ហើយ right(120) នីមួយៗ បន្សល់មុំ 60° នៅខាងក្នុងត្រីកោណ។" loading="lazy"><figcaption>អណ្តើកចាប់ផ្តើមដោយបែរមុខឡើងលើ។ right(30) បង្កើតមុំ 60° នៅចំណុចចាប់ផ្តើម ហើយ right(120) នីមួយៗ បន្សល់មុំ 60° នៅខាងក្នុងត្រីកោណ។</figcaption></figure></section><section id="lesson-2"><h2>មេរៀនទី ២៖ ពាក្យបញ្ជាធ្វើម្តងទៀត (repeat)</h2><p>ដោយប្រើពាក្យបញ្ជា <code>repeat</code> អ្នកអាចប្រាប់កម្មវិធីឱ្យធ្វើផ្នែកដែលចូលបន្ទាត់ (indent) ខាងក្រោមវាម្តងហើយម្តងទៀត។ ខាងក្រោមនេះជាឧទាហរណ៍រាងដដែល ប៉ុន្តែសរសេរដោយប្រើពាក្យបញ្ជា repeat។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">4</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">90</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image1.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+right(<span class="n">30</span>)
+<span class="k">repeat</span> <span class="n">3</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">120</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image2.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">4</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">90</span>)
+    forward(<span class="n">50</span>)
+    right(<span class="n">90</span>)
+    forward(<span class="n">50</span>)
+    left(<span class="n">90</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image3.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">4</span>:
+    <span class="k">repeat</span> <span class="n">2</span>:
+        forward(<span class="n">50</span>)
+        right(<span class="n">90</span>)
+    forward(<span class="n">50</span>)
+    left(<span class="n">90</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image5.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">6</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">60</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image6.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">8</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">45</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image7.png" alt="លទ្ធផល" loading="lazy"></figure></div><figure class="wide"><img src="../images/image8.png" alt="សម្រាប់រាងប្រាំបីជ្រុង ការបង្វិលម្តងៗ = 360° ÷ 8 = 45°។ ក្រោយបង្វិល 8 ដង អណ្តើកបានបង្វិលសរុប 360° គឺមួយជុំពេញ។" loading="lazy"><figcaption>សម្រាប់រាងប្រាំបីជ្រុង ការបង្វិលម្តងៗ = 360° ÷ 8 = 45°។ ក្រោយបង្វិល 8 ដង អណ្តើកបានបង្វិលសរុប 360° គឺមួយជុំពេញ។</figcaption></figure><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">20</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">18</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image9.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">repeat</span> <span class="n">72</span>:
+    forward(<span class="n">5</span>)
+    right(<span class="n">5</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image10.png" alt="លទ្ធផល" loading="lazy"><figcaption>360 / 72 = 5</figcaption></figure></div><h3>លំហាត់រាងកម្រិតខ្ពស់</h3><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+speed(-<span class="n">1</span>)
+
+<span class="c">#each repeat makes one full leaf</span>
+<span class="k">repeat</span> <span class="n">6</span>:
+    <span class="c">#repeat bow 2 times to get a leaf</span>
+    <span class="k">repeat</span> <span class="n">2</span>:
+        <span class="c">#this makes one bow</span>
+        <span class="k">repeat</span> <span class="n">18</span>:
+            forward(<span class="n">5</span>)
+            right(<span class="n">5</span>)
+        right(<span class="n">90</span>)
+    <span class="c">#this defines the direction</span>
+    <span class="c">#of the following leaf</span>
+    right(<span class="n">60</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image11.png" alt="លទ្ធផល" loading="lazy"></figure></div><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+speed(-<span class="n">1</span>)
+
+<span class="c">#each repeat makes one full leaf</span>
+<span class="k">repeat</span> <span class="n">18</span>:
+    <span class="c">#repeat bow 2 times to get a leaf</span>
+    <span class="k">repeat</span> <span class="n">2</span>:
+        <span class="c">#this makes one bow</span>
+        <span class="k">repeat</span> <span class="n">18</span>:
+            forward(<span class="n">5</span>)
+            right(<span class="n">5</span>)
+        right(<span class="n">90</span>)
+    <span class="c">#this defines the direction</span>
+    <span class="c">#of the following leaf</span>
+    right(<span class="n">20</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image12.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>តើអ្នកឃើញទេថា ចំនួនស្លឹក គុណនឹងមុំចុងក្រោយ តែងតែស្មើ 360 ដើម្បីបានផ្កាមួយពេញ? អ្នកអាចបង្កើនចំនួនស្លឹកបានតាមចិត្ត។ ចំនួនអតិបរមាគឺ 360 ហើយពេលនោះមុំចុងក្រោយនឹងស្មើ 1 ដឺក្រេ។</p></section><section id="lesson-3"><h2>មេរៀនទី ៣៖ កូអរដោនេ</h2><p>ដោយប្រើ <code>setPos(x,y)</code> អ្នកអាចដាក់អណ្តើកនៅកន្លែងណាមួយលើផ្ទៃគូរ ដោយប្រើកូអរដោនេ។</p><figure class="wide"><img src="../images/image13.png" alt="setPos(200, 150)៖ ចាប់ពីកណ្តាល (0, 0) ទៅស្តាំ 200 រួចឡើងលើ 150។" loading="lazy"><figcaption>setPos(200, 150)៖ ចាប់ពីកណ្តាល (0, 0) ទៅស្តាំ 200 រួចឡើងលើ 150។</figcaption></figure><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="c">#circle in the middle</span>
+setPos(<span class="n">0</span>,<span class="n">0</span>)
+<span class="k">repeat</span> <span class="n">72</span>:
+    forward(<span class="n">2</span>)
+    right(<span class="n">5</span>)
+
+<span class="c">#triangle in top right corner</span>
+setPos(<span class="n">150</span>, <span class="n">150</span>)
+right(<span class="n">30</span>)
+<span class="k">repeat</span> <span class="n">3</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">120</span>)
+
+<span class="c">#swiss cross in bottom right corner</span>
+setPos(<span class="n">150</span>, -<span class="n">150</span>)
+left(<span class="n">30</span>)
+<span class="k">repeat</span> <span class="n">4</span>:
+    <span class="k">repeat</span> <span class="n">2</span>:
+        forward(<span class="n">30</span>)
+        right(<span class="n">90</span>)
+    forward(<span class="n">30</span>)
+    left(<span class="n">90</span>)
+
+<span class="c">#square in top left corner</span>
+setPos(-<span class="n">150</span>, <span class="n">150</span>)
+<span class="k">repeat</span> <span class="n">4</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">90</span>)
+
+<span class="c">#octagon in bottom left corner</span>
+setPos(-<span class="n">150</span>, -<span class="n">150</span>)
+<span class="k">repeat</span> <span class="n">8</span>:
+    forward(<span class="n">30</span>)
+    right(<span class="n">45</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image14.png" alt="លទ្ធផល" loading="lazy"></figure></div></section><section id="lesson-4"><h2>មេរៀនទី ៤៖ ពណ៌</h2><p>អ្នកអាចគូរជាពណ៌ ដោយប្តូរពណ៌ប៊ិចជាមួយពាក្យបញ្ជា <code>setPenColor()</code>។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+setPenColor(<span class="s">&quot;red&quot;</span>)
+forward(<span class="n">100</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;blue&quot;</span>)
+forward(<span class="n">100</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;yellow&quot;</span>)
+forward(<span class="n">100</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;green&quot;</span>)
+forward(<span class="n">100</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image15.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកក៏អាចសម្រេចមិនគូរបន្ទាត់ ដោយប្រើ <code>penUp()</code> (លើកប៊ិច) ហើយគូរបន្ទាត់ម្តងទៀតដោយប្រើ <code>penDown()</code> (ដាក់ប៊ិចចុះ)។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+
+<span class="k">repeat</span> <span class="n">5</span>:
+    forward(<span class="n">10</span>)
+    penUp()
+    forward(<span class="n">10</span>)
+    penDown()</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image16.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកក៏អាចគូរចំណុចមូលៗ ដោយប្រើពាក្យបញ្ជា <code>dot()</code>។ ប្រើវារួមជាមួយ <code>penUp()</code> ដើម្បីគូរតែចំណុចប៉ុណ្ណោះ។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+penUp()
+setPenColor(<span class="s">&quot;red&quot;</span>)
+forward(<span class="n">100</span>)
+dot(<span class="n">40</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;blue&quot;</span>)
+forward(<span class="n">100</span>)
+dot(<span class="n">40</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;yellow&quot;</span>)
+forward(<span class="n">100</span>)
+dot(<span class="n">40</span>)
+right(<span class="n">90</span>)
+setPenColor(<span class="s">&quot;green&quot;</span>)
+forward(<span class="n">100</span>)
+dot(<span class="n">40</span>)
+right(<span class="n">90</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image17.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>ដោយប្រើ <code>setFillColor("green")</code>, <code>startPath()</code> និង <code>fillPath()</code> អ្នកអាចចាក់ពណ៌ពេញក្នុងរាងណាមួយក៏បាន។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+setFillColor(<span class="s">&quot;yellow&quot;</span>)
+startPath()
+<span class="k">repeat</span> <span class="n">5</span>:
+    forward(<span class="n">100</span>)
+    right(<span class="n">145</span>)
+fillPath()</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image18.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>ជាមួយ <code>penUp()</code> បន្ទាត់ជុំវិញរាងនឹងមើលមិនឃើញ។ អ្នកក៏អាចគូររាងច្រើនក្នុងពណ៌ខុសៗគ្នាបានដែរ។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+penUp()
+setFillColor(<span class="s">&quot;yellow&quot;</span>)
+startPath()
+<span class="k">repeat</span> <span class="n">5</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">145</span>)
+fillPath()
+setPos(<span class="n">100</span>,<span class="n">100</span>)
+setFillColor(<span class="s">&quot;darkcyan&quot;</span>)
+startPath()
+<span class="k">repeat</span> <span class="n">4</span>:
+    forward(<span class="n">50</span>)
+    right(<span class="n">90</span>)
+fillPath()</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image19.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកថែមទាំងអាចគូរដើមត្នោតបានទៀតផង៖</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+setFillColor(<span class="s">&quot;saddlebrown&quot;</span>)
+startPath()
+<span class="k">repeat</span> <span class="n">2</span>:
+    forward(<span class="n">100</span>)
+    right(<span class="n">90</span>)
+    forward(<span class="n">20</span>)
+    right(<span class="n">90</span>)
+fillPath()
+
+forward(<span class="n">100</span>)
+right(<span class="n">90</span>)
+forward(<span class="n">10</span>)
+left(<span class="n">180</span>)
+
+setFillColor(<span class="s">&quot;green&quot;</span>)
+<span class="k">repeat</span> <span class="n">6</span>:
+    startPath()
+    <span class="k">repeat</span> <span class="n">2</span>:
+        <span class="k">repeat</span> <span class="n">10</span>:
+            forward(<span class="n">12</span>)
+            right(<span class="n">4</span>)
+        right(<span class="n">140</span>)
+    fillPath()
+    right(<span class="n">30</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image20.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកអាចលុបផ្ទៃគូរទាំងមូលដោយប្រើពាក្យបញ្ជា <code>clean()</code> ឬចាក់ពណ៌ផ្ទៃខាងក្រោយ ឧទាហរណ៍ <code>clean("red")</code>។ បន្ទាប់មក អ្នកអាចគូរទង់ជាតិស្វីស ដោយប្រើកូដខាងក្រោម។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+clean(<span class="s">&quot;red&quot;</span>)
+setPenColor(<span class="s">&quot;white&quot;</span>)
+setFillColor(<span class="s">&quot;white&quot;</span>)
+startPath()
+<span class="k">repeat</span> <span class="n">4</span>:
+    <span class="k">repeat</span> <span class="n">2</span>:
+        forward(<span class="n">50</span>)
+        right(<span class="n">90</span>)
+    forward(<span class="n">50</span>)
+    left(<span class="n">90</span>)
+fillPath()</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image21.png" alt="លទ្ធផល" loading="lazy"></figure></div><figure class="wide"><img src="../images/image22.png" alt="ឈ្មោះពណ៌ទាំងអស់ ដែលអ្នកអាចប្រើជាមួយ gturtle។" loading="lazy"><figcaption>ឈ្មោះពណ៌ទាំងអស់ ដែលអ្នកអាចប្រើជាមួយ gturtle។</figcaption></figure></section><section id="lesson-5"><h2>មេរៀនទី ៥៖ ការគណនា</h2><p>ដោយប្រើពាក្យបញ្ជា <code>print()</code> អ្នកអាចបង្ហាញអ្វីៗដែលនៅក្នុងវង់ក្រចក ទៅក្នុងកុងសូល (console)។ ឧទាហរណ៍ «Hello World!»។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">print</span>(<span class="s">&quot;Hello World!&quot;</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image23.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកក៏អាចធ្វើការគណនាគណិតវិទ្យាណាមួយក៏បាន៖</p><div class="example single"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()</code></pre></div></div><table class="calc"><thead><tr><th>កូដ</th><th>លទ្ធផល</th><th>អត្ថន័យ</th></tr></thead><tbody><tr><td><code><span class="k">print</span>( <span class="n">3</span>+<span class="n">2</span> )</code></td><td class="r">5</td><td>ការបូក</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">5</span>-<span class="n">1</span> )</code></td><td class="r">4</td><td>ការដក</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">3</span>*<span class="n">2</span> )</code></td><td class="r">6</td><td>ការគុណ</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">7</span>/<span class="n">2</span> )</code></td><td class="r">3.5</td><td>ការចែក</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">7</span>//<span class="n">2</span> )</code></td><td class="r">3</td><td>ចែក ហើយលុបចោលខ្ទង់ទសភាគ</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">2</span>**<span class="n">3</span> )</code></td><td class="r">8</td><td>ស្វ័យគុណ៖ 2 × 2 × 2 = 2³</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">8</span>%<span class="n">2</span> )</code></td><td class="r">0</td><td>សំណល់ស្មើ 0 សម្រាប់ចំនួនគូ</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">3</span>%<span class="n">2</span> )</code></td><td class="r">1</td><td>សំណល់ស្មើ 1 សម្រាប់ចំនួនសេស</td></tr>
+<tr><td><code><span class="k">print</span>( <span class="n">1</span>+<span class="n">2</span>*<span class="n">3</span>/<span class="n">2</span>-<span class="n">0.5</span> )</code></td><td class="r">3.5</td><td>គុណ និងចែក ត្រូវគណនាមុន</td></tr>
+<tr><td><code><span class="k">print</span>( (<span class="n">1</span>+<span class="n">2</span>)*<span class="n">3</span>/<span class="n">2</span>-<span class="n">0.5</span> )</code></td><td class="r">4</td><td>( ) ផ្លាស់ប្តូរលំដាប់នៃការគណនា</td></tr>
+<tr><td><code><span class="k">print</span>( min(<span class="n">0</span>,<span class="n">4</span>,<span class="n">8</span>) )</code></td><td class="r">0</td><td>រកតម្លៃតូចបំផុត</td></tr>
+<tr><td><code><span class="k">print</span>( max(<span class="n">0</span>,<span class="n">4</span>,<span class="n">8</span>) )</code></td><td class="r">8</td><td>រកតម្លៃធំបំផុត</td></tr>
+<tr><td><code><span class="k">print</span>( sum([<span class="n">0</span>,<span class="n">4</span>,<span class="n">8</span>]) )</code></td><td class="r">12</td><td>ផលបូកនៃលេខទាំងអស់ក្នុងបញ្ជី [ ]</td></tr></tbody></table></section><section id="lesson-6"><h2>មេរៀនទី ៦៖ អថេរ</h2><p>អថេរ (variable) ប្រើសម្រាប់រក្សាទុកព័ត៌មាន។ អ្នកអាចដាក់ឈ្មោះវាតាមចិត្ត។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+text = <span class="s">&quot;Hello World!&quot;</span>
+<span class="k">print</span>(text)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ Hello World!</div></figure></div><p>អ្នកអាចធ្វើដូចគ្នាជាមួយលេខ ហើយធ្វើការគណនា៖</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+a = <span class="n">3</span>
+b = <span class="n">2</span>
+<span class="k">print</span>(a+b)
+<span class="k">print</span>(a*b)
+<span class="k">print</span>(a**b)
+<span class="k">print</span>(<span class="n">2</span>*a+<span class="n">3</span>*b)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ 5, 6, 9, 12</div></figure></div><p>អ្នកក៏អាចកែប្រែអថេរ ហើយសរសេរជាន់លើតម្លៃចាស់បាន។ ឧទាហរណ៍ខាងក្រោមផ្តល់លទ្ធផល 10។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+a = <span class="n">3</span>
+b = <span class="n">2</span>
+a = <span class="n">2</span> * (a + b)
+<span class="k">print</span>(a)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ 10</div></figure></div><p>អ្នកក៏អាចប្រើ repeat បានដែរ។ កូដនេះបង្ហាញលេខនីមួយៗ ពី 1 ដល់ 10៖</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+a = <span class="n">0</span>
+<span class="k">repeat</span> <span class="n">10</span>:
+    a = a + <span class="n">1</span>
+    <span class="k">print</span>(a)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ 1 2 3 4 5 6 7 8 9 10</div></figure></div><h3>ប្រើការគណនា និងអថេរ ដើម្បីគូររាង</h3><p>ចូរចាំថា៖ សម្រាប់រាងបិទជិត ដូចជាត្រីកោណ ចតុកោណកែង បញ្ចកោណ ឬរាងប្រាំបីជ្រុង អណ្តើកត្រូវបង្វិលសរុប 360 ដឺក្រេជានិច្ច ទើបរាងបិទជិតវិញ។ កូដខាងក្រោមគូររាងដែលមានចំនួនជ្រុងស្មើនឹងលេខដែលអ្នកដាក់ក្នុងអថេរ <code>corners</code>។ គ្រាន់តែប្តូរអថេរនេះ ទៅជាចំនួនជ្រុងដែលអ្នកចង់បាន។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+speed(-<span class="n">1</span>)
+
+<span class="c">#define the count of corners</span>
+corners = <span class="n">5</span>
+<span class="c">#repeat for every corner</span>
+<span class="k">repeat</span> corners:
+    forward(<span class="n">50</span>)
+    <span class="c">#divide 360 with the count of corners</span>
+    right(<span class="n">360</span>/corners)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">corners = 5 គូរបានរាងប្រាំជ្រុង (បញ្ចកោណ)។</div></figure></div></section><section id="lesson-7"><h2>មេរៀនទី ៧៖ លក្ខខណ្ឌ if / else</h2><p>ដោយប្រើលក្ខខណ្ឌ if-else អ្នកអាចសួរសំណួរទៅកូដបាន។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code>a = <span class="n">10</span>
+b = <span class="n">5</span>
+
+<span class="k">if</span> a &gt; b:
+    <span class="k">print</span>(<span class="s">&quot;a is bigger&quot;</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="s">&quot;b is bigger&quot;</span>)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ a is bigger</div></figure></div><p>អ្នកក៏អាចមានលក្ខខណ្ឌច្រើន ដោយប្រើ <code>elif</code>។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code>color = <span class="s">&quot;red&quot;</span>
+
+<span class="k">if</span> color == <span class="s">&quot;green&quot;</span>:
+    <span class="k">print</span>(<span class="s">&quot;Go!&quot;</span>)
+<span class="k">elif</span> color == <span class="s">&quot;yellow&quot;</span>:
+    <span class="k">print</span>(<span class="s">&quot;Careful!&quot;</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="s">&quot;Stop!&quot;</span>)</code></pre></div><figure class="result text"><div class="label">លទ្ធផល</div><div class="console">លទ្ធផល៖ Stop!</div></figure></div><p>ឥឡូវយើងអាចប្រើវាជាមួយអណ្តើក។ ដោយប្រើ <code>getX()</code> និង <code>getY()</code> អ្នកដឹងទីតាំងបច្ចុប្បន្នរបស់អណ្តើក ក្នុងប្រព័ន្ធកូអរដោនេ។ <code>while True:</code> គឺដូចជាការធ្វើម្តងទៀត (repeat) ដែលដំណើរការជារៀងរហូត។ អណ្តើកមិនដែលចេញក្រៅប្រអប់ឡើយ។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">while</span> <span class="k">True</span>:
+    x = getX()
+    y = getY()
+    <span class="k">print</span>(x,y)
+    <span class="k">if</span> y &gt; <span class="n">200</span>:
+        right(<span class="n">130</span>)
+        forward(<span class="n">10</span>)
+    <span class="k">elif</span> x &gt; <span class="n">300</span>:
+        right(<span class="n">95</span>)
+        forward(<span class="n">10</span>)
+    <span class="k">elif</span> y &lt; -<span class="n">200</span>:
+        right(<span class="n">130</span>)
+        forward(<span class="n">10</span>)
+    <span class="k">elif</span> x &lt; -<span class="n">300</span>:
+        right(<span class="n">130</span>)
+        forward(<span class="n">10</span>)
+    <span class="k">else</span>:
+        forward(<span class="n">5</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image24.png" alt="លទ្ធផល" loading="lazy"></figure></div></section><section id="lesson-8"><h2>មេរៀនទី ៨៖ អនុគមន៍ (function)</h2><p>ដោយប្រើអនុគមន៍ (function) អ្នកអាចរក្សាទុកពាក្យបញ្ជាក្រោមឈ្មោះមួយ ហើយផ្តល់អថេរឱ្យវា។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">def</span> square(size):
+    <span class="k">repeat</span> <span class="n">4</span>:
+        forward(size)
+        right(<span class="n">90</span>)
+
+square(<span class="n">5</span>)
+square(<span class="n">10</span>)
+square(<span class="n">15</span>)
+square(<span class="n">20</span>)
+square(<span class="n">25</span>)
+square(<span class="n">30</span>)
+square(<span class="n">35</span>)
+square(<span class="n">40</span>)
+square(<span class="n">45</span>)
+square(<span class="n">50</span>)
+square(<span class="n">55</span>)
+square(<span class="n">60</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image25.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អ្នកក៏អាចធ្វើដូចនេះជាមួយ repeat ហើយរក្សាទុកទំហំក្នុងអថេរ។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">def</span> square(size):
+    <span class="k">repeat</span> <span class="n">4</span>:
+        forward(size)
+        right(<span class="n">90</span>)
+
+size = <span class="n">5</span>
+<span class="k">repeat</span> <span class="n">50</span>:
+    square(size)
+    size = size + <span class="n">5</span></code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image26.png" alt="លទ្ធផល" loading="lazy"></figure></div><p>អនុគមន៍មួយក៏អាចទទួលអថេរច្រើនបានដែរ ឧទាហរណ៍ ទីតាំង x និង y ទទឹង កម្ពស់ និងពណ៌។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">def</span> rectangle(x,y,w,h,color):
+    setPos(x,y)
+    setPenColor(color)
+    setFillColor(color)
+    startPath()
+    <span class="k">repeat</span> <span class="n">2</span>:
+        forward(h)
+        right(<span class="n">90</span>)
+        forward(w)
+        right(<span class="n">90</span>)
+    fillPath()
+
+
+rectangle(-<span class="n">100</span>,-<span class="n">50</span>,<span class="n">200</span>,<span class="n">50</span>, <span class="s">&quot;blue&quot;</span>)
+rectangle(-<span class="n">100</span>,<span class="n">0</span>,<span class="n">30</span>,<span class="n">50</span>, <span class="s">&quot;red&quot;</span>)
+rectangle(-<span class="n">50</span>,<span class="n">0</span>,<span class="n">30</span>,<span class="n">50</span>, <span class="s">&quot;red&quot;</span>)
+rectangle(<span class="n">0</span>,<span class="n">0</span>,<span class="n">30</span>,<span class="n">50</span>, <span class="s">&quot;red&quot;</span>)
+rectangle(<span class="n">50</span>,<span class="n">0</span>,<span class="n">30</span>,<span class="n">50</span>, <span class="s">&quot;red&quot;</span>)
+left(<span class="n">30</span>)
+rectangle(-<span class="n">100</span>,<span class="n">50</span>,<span class="n">150</span>,<span class="n">20</span>,<span class="s">&quot;green&quot;</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image27.png" alt="លទ្ធផល" loading="lazy"></figure></div></section><section id="lesson-9"><h2>មេរៀនទី ៩៖ គំនូរមានចលនា (Animation)</h2><p>អ្នកអាចធ្វើឱ្យរាងមួយមានចលនា ដោយគូរវា លុបវា ហើយគូរវាម្តងទៀត។ បើធ្វើដូចនេះក្នុងរង្វិលជុំ (loop) អ្នកនឹងបានជាខ្សែភាពយន្តមួយ។ អនុគមន៍ <code>clear()</code> លុបគំនូរចោល ហើយ <code>delay(100)</code> ផ្អាកបន្តិច ដើម្បីកុំឱ្យលឿនពេក។ ត្រូវប្រើ <code>hideTurtle()</code> ផងដែរ ដើម្បីលាក់អណ្តើក ហើយឱ្យគំនូរបង្ហាញភ្លាមៗ។</p><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+hideTurtle()
+
+<span class="k">def</span> ball(x,y):
+    setPos(x,y)
+    setPenColor(<span class="s">&quot;blue&quot;</span>)
+    setFillColor(<span class="s">&quot;blue&quot;</span>)
+    startPath()
+    <span class="k">repeat</span> <span class="n">72</span>:
+        forward(<span class="n">2</span>)
+        right(<span class="n">5</span>)
+    fillPath()
+
+x = <span class="n">0</span>
+<span class="k">while</span> <span class="k">True</span>:
+    ball(x,<span class="n">0</span>)
+    delay(<span class="n">100</span>)
+    x = x + <span class="n">5</span>
+    clear()</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image28.png" alt="លទ្ធផល" loading="lazy"><figcaption>បាល់ពណ៌ខៀវរំកិលទៅខាងស្តាំ។</figcaption></figure></div></section><section id="lesson-10"><h2>មេរៀនទី ១០៖ ពាក្យបញ្ជាក្តារចុច</h2><p>ដោយប្រើអនុគមន៍ <code>getKeyCode()</code> អ្នកទទួលបានលេខកូដរបស់ប៊ូតុងក្តារចុចដែលបានចុច។ បន្ទាប់មក អ្នកអាចបញ្ជាអណ្តើកដោយប្រើកូដខាងក្រោម។ មុនពេលកម្មវិធីស្គាល់ការចុចក្តារចុចរបស់អ្នក អ្នកត្រូវចុចលើផ្ទៃគូរម្តងសិន។</p><figure class="wide"><img src="../images/image29.png" alt="លេខកូដក្តារចុច៖ ← = 37, ↑ = 38, → = 39, ↓ = 40, Space (ដកឃ្លា) = 32។" loading="lazy"><figcaption>លេខកូដក្តារចុច៖ ← = 37, ↑ = 38, → = 39, ↓ = 40, Space (ដកឃ្លា) = 32។</figcaption></figure><div class="example"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+makeTurtle()
+
+<span class="k">while</span> <span class="k">True</span>:
+    k = getKeyCode()
+    <span class="k">if</span> k == <span class="n">37</span>:
+        left(<span class="n">90</span>)
+    <span class="k">if</span> k == <span class="n">39</span>:
+        right(<span class="n">90</span>)
+    <span class="k">else</span>:
+        forward(<span class="n">10</span>)
+    delay(<span class="n">20</span>)</code></pre></div><figure class="result"><div class="label">លទ្ធផល</div><img src="../images/image30.png" alt="លទ្ធផល" loading="lazy"><figcaption>មិនចុចអ្វី៖ forward(10) ម្តងហើយម្តងទៀត។ ព្រួញស្តាំ → right(90)។ ព្រួញឆ្វេង ← left(90)។</figcaption></figure></div></section><section id="lesson-11"><h2>មេរៀនទី ១១៖ ហ្គេម Flappy Bird</h2><p>បើយើងបញ្ចូលអ្វីៗទាំងអស់ដែលយើងបានរៀនរួមគ្នា យើងអាចសរសេរកូដហ្គេមមួយបាន។ ចម្លងកូដនេះ ហើយអ្នកនឹងមានហ្គេម Flappy Bird។ ចុច <b>ប៊ូតុងដកឃ្លា (space)</b> ដើម្បីលោត។</p><div class="example single"><div class="code"><button class="copy" type="button" data-copied="បានចម្លង!">ចម្លង</button><pre><code><span class="k">from</span> gturtle <span class="k">import</span> *
+<span class="k">from</span> random <span class="k">import</span> choice
+makeTurtle()
+hideTurtle()
+
+<span class="k">def</span> ball(x,y):
+    setPos(x,y)
+    setPenColor(<span class="s">&quot;blue&quot;</span>)
+    setFillColor(<span class="s">&quot;blue&quot;</span>)
+    startPath()
+    <span class="k">repeat</span> <span class="n">72</span>:
+        forward(<span class="n">2</span>)
+        right(<span class="n">5</span>)
+    fillPath()
+
+<span class="k">def</span> rectangle(x,y,h):
+    setPos(x,y)
+    setPenColor(<span class="s">&quot;black&quot;</span>)
+    setFillColor(<span class="s">&quot;black&quot;</span>)
+    startPath()
+    <span class="k">repeat</span> <span class="n">2</span>:
+        forward(h)
+        right(<span class="n">90</span>)
+        forward(<span class="n">30</span>)
+        right(<span class="n">90</span>)
+    fillPath()
+
+jump = <span class="n">9</span>
+vy = <span class="n">9</span>
+box=<span class="n">300</span>
+size=<span class="n">300</span>
+y = <span class="n">200</span>
+
+<span class="k">while</span> <span class="k">True</span>:
+    rectangle(box,-<span class="n">250</span>,size)
+    box = box-<span class="n">5</span>
+    <span class="k">if</span> box &lt;= -<span class="n">200</span>:
+        box = <span class="n">300</span>
+        size = choice([<span class="n">200</span>,<span class="n">300</span>,<span class="n">400</span>])
+    k = getKeyCode()
+    <span class="k">if</span> k == <span class="n">32</span>:
+        vy = jump
+    vy = vy - <span class="n">0.4</span>
+    y = y +vy
+    ball(<span class="n">0</span>,y)
+    delay(<span class="n">20</span>)
+    clear()
+    <span class="k">if</span> box &lt; <span class="n">20</span> <span class="k">and</span> box &gt; -<span class="n">20</span>:
+        fail = -<span class="n">200</span> + size + <span class="n">20</span>
+    <span class="k">else</span>:
+        fail = -<span class="n">250</span>
+
+    <span class="k">if</span> y &lt; fail:
+        clear(<span class="s">&quot;red&quot;</span>)
+        <span class="k">print</span>(<span class="s">&quot;You Loose&quot;</span>)
+        <span class="k">break</span></code></pre></div></div></section>
+<footer><a href="#">ត្រឡប់ទៅខាងលើ ↑</a></footer>
+</main>
+</div>
+<script src="../script.js"></script>
+</body>
+</html>
