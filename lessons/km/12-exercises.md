@@ -2,7 +2,7 @@
 
 សូមសាកល្បងធ្វើលំហាត់នីមួយៗដោយខ្លួនឯងសិន។ បើកចម្លើយតែនៅពេលអ្នកជាប់គាំង ឬដើម្បីប្រៀបធៀបជាមួយកូដរបស់អ្នក។
 
-⭐ ងាយស្រួល · ⭐⭐ មធ្យម · ⭐⭐⭐ ពិបាក
+⭐ ងាយស្រួល · ⭐⭐ មធ្យម · ⭐⭐⭐ ពិបាក · ⭐⭐⭐⭐ ពិបាកណាស់
 
 ### ជណ្តើរ ⭐
 
@@ -468,3 +468,109 @@ while True:
         stepx = stepx *-1
 ```
 ![](images/Bouncing%20Turning%20Flower.mp4)
+
+### ហ្គេម Pong សម្រាប់អ្នកលេងពីរនាក់ ⭐⭐⭐⭐
+
+**កម្រិតលំបាក៖ ពិបាកណាស់**
+
+សរសេរកម្មវិធីហ្គេមល្បី Pong។ បាល់មួយហោះឆ្លងកាត់អេក្រង់ ហើយលោតខ្ទាតពីខាងលើ និងខាងក្រោម។ អ្នកលេងម្នាក់ៗមានរនាំងមួយ ហើយព្យាយាមវាយបាល់ត្រឡប់ទៅវិញ។ បើអ្នកលេងម្នាក់វាយបាល់មិនត្រូវ អ្នកលេងម្នាក់ទៀតទទួលបានមួយពិន្ទុ។
+
+- អ្នកលេងខាងឆ្វេង៖ **W** (ឡើងលើ) និង **S** (ចុះក្រោម)
+- អ្នកលេងខាងស្តាំ៖ **↑** (ឡើងលើ) និង **↓** (ចុះក្រោម)
+
+**គន្លឹះ៖**
+
+- បង្កើតវាដូចគំនូរមានចលនាក្នុងមេរៀនទី ៩៖ ក្នុងរង្វិលជុំ `while True:` គណនាទីតាំងថ្មី បន្ទាប់មក `clear("black")` ហើយគូរអ្វីៗទាំងអស់ម្តងទៀត។ បញ្ចប់រង្វិលជុំដោយ `delay(20)`។
+- សរសេរអនុគមន៍បី៖ `paddle(x, y)` សម្រាប់ចតុកោណកែងពណ៌ស `ball(x, y)` សម្រាប់ `dot(20)` ពណ៌លឿង និង `score(left, right)` សម្រាប់ពិន្ទុ។
+- ប្រើអថេរសម្រាប់អ្វីៗដែលផ្លាស់ប្តូរ៖ `leftY` និង `rightY` សម្រាប់រនាំង `x` និង `y` សម្រាប់បាល់ `stepx` និង `stepy` សម្រាប់ល្បឿនរបស់វា និង `leftPoints` និង `rightPoints`។
+- អានក្តារចុចដោយ `k = getKeyCode()`។ លេខកូដប៊ូតុងគឺ W = 87, S = 83, ↑ = 38 និង ↓ = 40។ ផ្លាស់ទីរនាំង 30 សម្រាប់ការចុចម្តងៗ ហើយឈប់វានៅគែម៖ `if k == 87 and leftY < 200:`។
+- បាល់លោតខ្ទាតពីខាងលើ និងខាងក្រោម ដូចផ្កាវិលលោតខ្ទាត៖ `stepy = stepy * -1`។
+- បាល់ប៉ះរនាំងខាងឆ្វេង នៅពេល `x` នៅចន្លោះ -280 និង -255 ហើយ `y` នៅចន្លោះ `leftY - 50` និង `leftY + 50`។ ភ្ជាប់ការពិនិត្យទាំងអស់នេះដោយ `and`។ ពិនិត្យ `stepx < 0` ផងដែរ ដើម្បីឱ្យបាល់លោតខ្ទាតតែនៅពេលវាហោះទៅរករនាំងប៉ុណ្ណោះ។
+- នៅពេលបាល់ហួសរនាំង (`x < -300` ឬ `x > 300`) ឱ្យមួយពិន្ទុដល់អ្នកលេងម្នាក់ទៀត ដាក់បាល់ត្រឡប់មកកណ្តាលវិញ ហើយប្តូរទិសដៅរបស់វាដោយ `stepx = stepx * -1`។
+- សរសេរពិន្ទុដោយ `setFontSize(30)` និង `label(str(left) + "  :  " + str(right))`។
+- ចុចលើផ្ទៃហ្គេមម្តងសិន មុនពេលលេង ហើយ**ចុចប៊ូតុងម្តងៗ**។ កុំសង្កត់ជាប់ បើមិនដូច្នោះទេ ប៊ូតុងរបស់អ្នកលេងម្នាក់ទៀតនឹងបាត់។
+
+```solution
+from gturtle import *
+makeTurtle()
+hideTurtle()
+penUp()
+
+def paddle(x, y):
+    setPos(x - 5, y - 40)
+    setFillColor("white")
+    startPath()
+    repeat 2:
+        forward(80)
+        right(90)
+        forward(10)
+        right(90)
+    fillPath()
+
+def ball(x, y):
+    setPos(x, y)
+    setPenColor("yellow")
+    dot(20)
+
+def score(left, right):
+    setPos(-45, 215)
+    setPenColor("white")
+    setFontSize(30)
+    label(str(left) + "  :  " + str(right))
+
+leftY = 0         # position of the left paddle
+rightY = 0        # position of the right paddle
+x = 0             # position of the ball
+y = 0
+stepx = 6         # speed of the ball
+stepy = 4
+leftPoints = 0
+rightPoints = 0
+
+while True:
+    # keyboard: W / S for the left player, arrow up / down for the right player
+    k = getKeyCode()
+    if k == 87 and leftY < 200:
+        leftY = leftY + 30
+    elif k == 83 and leftY > -200:
+        leftY = leftY - 30
+    elif k == 38 and rightY < 200:
+        rightY = rightY + 30
+    elif k == 40 and rightY > -200:
+        rightY = rightY - 30
+
+    # move the ball
+    x = x + stepx
+    y = y + stepy
+
+    # bounce at the top and at the bottom
+    if y > 240 or y < -240:
+        stepy = stepy * -1
+
+    # bounce at the paddles
+    if stepx < 0 and x < -255 and x > -280 and y > leftY - 50 and y < leftY + 50:
+        stepx = stepx * -1
+    if stepx > 0 and x > 255 and x < 280 and y > rightY - 50 and y < rightY + 50:
+        stepx = stepx * -1
+
+    # a player misses the ball: the other player gets a point
+    if x < -300:
+        rightPoints = rightPoints + 1
+        x = 0
+        y = 0
+        stepx = stepx * -1
+    if x > 300:
+        leftPoints = leftPoints + 1
+        x = 0
+        y = 0
+        stepx = stepx * -1
+
+    # draw everything again
+    clear("black")
+    paddle(-270, leftY)
+    paddle(270, rightY)
+    ball(x, y)
+    score(leftPoints, rightPoints)
+    delay(20)
+```
+![](images/Pong.mp4)
